@@ -1,4 +1,5 @@
 "use client";
+import { base } from "@/lib/base";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { empresa, nome, reais, type Veiculo } from "@/lib/dados";
@@ -48,7 +49,7 @@ export default function Estoque({ veiculos, marcas, cores }: { veiculos: Veiculo
   };
   const salvos = veiculos.filter((v) => favoritos.includes(v.slug));
   const enviar = () => {
-    const texto = `Olá! Separei estes carros no site da Molinari Motors:\n\n${salvos.map((v) => `• ${nome(v)} ${v.ano}, ${reais(v.preco)}\n${location.origin}/carro/${v.slug}`).join("\n\n")}`;
+    const texto = `Olá! Separei estes carros no site da Molinari Motors:\n\n${salvos.map((v) => `• ${nome(v)} ${v.ano}, ${reais(v.preco)}\n${location.origin}${base}/carro/${v.slug}`).join("\n\n")}`;
     window.open(`${empresa.whatsapp}?text=${encodeURIComponent(texto)}`, "_blank", "noopener");
   };
 

@@ -1,4 +1,5 @@
 "use client";
+import { caminho } from "@/lib/base";
 import { useEffect, useRef, useState } from "react";
 import { Fechar, Seta } from "./icones";
 
@@ -64,7 +65,7 @@ export default function Zoom({ fotos, inicio, nome, aoFechar }: { fotos: string[
         onWheel={(e) => zoomEm(z.s * (e.deltaY < 0 ? 1.2 : 1 / 1.2), e.clientX, e.clientY)}
         onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} onClick={clique}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img ref={img} key={fotos[i]} src={fotos[i]} alt={`${nome}, foto ${i + 1} de ${fotos.length}`} draggable={false}
+        <img ref={img} key={fotos[i]} src={caminho(fotos[i])} alt={`${nome}, foto ${i + 1} de ${fotos.length}`} draggable={false}
           style={{ transform: `translate(${z.x}px, ${z.y}px) scale(${z.s})`, cursor: z.s > 1 ? "grab" : "zoom-in" }}
           className="max-h-full max-w-full object-contain transition-transform duration-200 ease-saida" />
       </div>

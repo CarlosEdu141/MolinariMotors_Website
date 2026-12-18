@@ -1,4 +1,5 @@
 "use client";
+import { caminho } from "@/lib/base";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
 import Marca from "./Marca";
@@ -13,9 +14,9 @@ export default function Hero({ total, marcas, zap }: Props) {
   }, []);
   return (
     <section className="hero relative flex min-h-[620px] flex-col overflow-hidden bg-tinta text-white lg:min-h-[calc(100svh-4rem)]">
-      <video ref={ref} muted loop playsInline preload="auto" poster="/marca/loja-poster.webp" aria-hidden className="absolute inset-0 size-full scale-105 object-cover">
-        <source src="/marca/loja.mp4" media="(max-width: 767px)" />
-        <source src="/marca/loja-1920.mp4" />
+      <video ref={ref} muted loop playsInline preload="auto" poster={caminho("/marca/loja-poster.webp")} aria-hidden className="absolute inset-0 size-full scale-105 object-cover">
+        <source src={caminho("/marca/loja.mp4")} media="(max-width: 767px)" />
+        <source src={caminho("/marca/loja-1920.mp4")} />
       </video>
       <div className="absolute inset-0 bg-[linear-gradient(0deg,#0b1b26f5_0%,#0b1b26cc_45%,#0b1b2633_75%)] md:bg-[linear-gradient(100deg,#0b1b26e6_0%,#0b1b2699_38%,#0b1b2600_70%),linear-gradient(0deg,#0b1b26f2_0%,#0b1b2600_45%)]" />
       <div className="pagina relative flex flex-1 flex-col justify-end pb-10 pt-24 lg:pb-14">

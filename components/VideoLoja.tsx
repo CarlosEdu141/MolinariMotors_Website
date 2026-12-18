@@ -1,4 +1,5 @@
 "use client";
+import { caminho } from "@/lib/base";
 import { useEffect, useRef } from "react";
 
 /** Vídeo da loja em loop, sem controles. Pausa sozinho quando sai da tela, para economizar bateria. */
@@ -13,7 +14,7 @@ export default function VideoLoja({ className = "" }: { className?: string }) {
   }, []);
   return (
     <div className={`corte-g relative overflow-hidden bg-linha ${className}`}>
-      <video ref={ref} src="/marca/loja.mp4" poster="/marca/loja-poster.webp" muted loop playsInline preload="none" aria-hidden className="size-full object-cover" />
+      <video ref={ref} src={caminho("/marca/loja.mp4")} poster={caminho("/marca/loja-poster.webp")} muted loop playsInline preload="none" aria-hidden className="size-full object-cover" />
     </div>
   );
 }
