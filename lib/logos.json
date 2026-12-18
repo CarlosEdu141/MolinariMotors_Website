@@ -1,0 +1,46 @@
+{
+ "BMW": {
+  "src": "/marcas/bmw.svg",
+  "proporcao": 1
+ },
+ "Porsche": {
+  "src": "/marcas/porsche.svg",
+  "proporcao": 1
+ },
+ "RAM": {
+  "src": "/marcas/ram.svg",
+  "proporcao": 1
+ },
+ "Audi": {
+  "src": "/marcas/audi.svg",
+  "proporcao": 1
+ },
+ "MINI": {
+  "src": "/marcas/mini.svg",
+  "proporcao": 1
+ },
+ "Ford": {
+  "src": "/marcas/ford.svg",
+  "proporcao": 1
+ },
+ "Hyundai": {
+  "src": "/marcas/hyundai.svg",
+  "proporcao": 1
+ },
+ "Kia": {
+  "src": "/marcas/kia.svg",
+  "proporcao": 1
+ },
+ "Volkswagen": {
+  "src": "/marcas/volkswagen.svg",
+  "proporcao": 1
+ },
+ "Mercedes-Benz": {
+  "src": "/marcas/mercedes.png",
+  "proporcao": 1
+ },
+ "Land Rover": {
+  "src": "/marcas/landrover.png",
+  "proporcao": 1.9
+ }
+}

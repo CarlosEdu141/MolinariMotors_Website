@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  --color-piso: #e9eef1;
+  --color-papel: #ffffff;
+  --color-tinta: #0b1b26;
+  --color-apoio: #465a67;
+  --color-linha: #c9d4da;
+  --color-azul: #36a7df;
+  --color-azul-fundo: #08608f;
+  --font-sans: var(--font-saira), sans-serif;
+  --ease-saida: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-passagem: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; scrollbar-color: var(--color-apoio) var(--color-piso); }
+  body { background: var(--color-piso); color: var(--color-tinta); -webkit-tap-highlight-color: transparent; font-variant-numeric: tabular-nums; }
+  ::selection { background: var(--color-azul); color: var(--color-tinta); }
+  :focus-visible { outline: 3px solid var(--color-azul-fundo); outline-offset: 2px; }
+  h1, h2, h3 { text-wrap: balance; }
+  button, summary, select, label { cursor: pointer; }
+}
+
+/* Título: largo, pesado e inclinado */
+@utility titulo { font-stretch: 125%; font-weight: 800; font-style: italic; line-height: 0.98; letter-spacing: -0.025em; }
+@utility largo { font-stretch: 115%; }
+/* Corte de 45 graus, o mesmo das pontas do logo */
+@utility corte { --c: 14px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%); }
+@utility corte-g { --c: 36px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%); }
+@utility pagina { margin-inline: auto; width: 100%; max-width: 1480px; padding-inline: clamp(1rem, 3.4vw, 3rem); }
+@utility trilho { scrollbar-width: none; overscroll-behavior-x: contain; &::-webkit-scrollbar { display: none; } }
+
+.corte:focus-visible, .corte-g:focus-visible, .foco-dentro:focus-visible { outline-offset: -5px; outline-color: var(--color-tinta); }
+.botao-tinta:focus-visible { outline-color: var(--color-azul); }
+
+.botao {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.625rem; min-height: 3rem; padding: 0.625rem 1.5rem;
+  font-weight: 700; font-stretch: 112%; white-space: nowrap; transition: transform 160ms var(--ease-saida), background-color 160ms ease;
+}
+.botao:active { transform: scale(0.97); }
+.botao-azul { background: var(--color-azul); color: var(--color-tinta); }
+.botao-tinta { background: var(--color-tinta); color: #fff; }
+.botao-papel { background: #fff; color: var(--color-tinta); }
+
+.campo { min-height: 3rem; width: 100%; background: #fff; border: 1px solid var(--color-apoio); padding: 0.5rem 0.875rem; font-size: 1rem; }
+
+/* Troca de carro no palco: a foto nova entra num corte diagonal */
+@keyframes passagem { from { clip-path: polygon(130% 0, 130% 0, 100% 100%, 100% 100%); } to { clip-path: polygon(0 0, 130% 0, 100% 100%, -30% 100%); } }
+.passagem { animation: passagem 520ms var(--ease-passagem) both; }
+
+.cartao img { transition: transform 500ms var(--ease-saida); }
+@media (hover: hover) and (pointer: fine) {
+  .botao-azul:hover { background: #5bbcec; }
+  .botao-tinta:hover { background: #1c3646; }
+  .botao-papel:hover { background: #d8edf8; }
+  .cartao:hover img { transform: scale(1.04); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .passagem { animation: none; }
+  .cartao img, .cartao:hover img { transform: none; transition: none; }
+}
+
+.miniatura { position: relative; flex-shrink: 0; overflow: hidden; opacity: 0.78; transition: opacity 150ms ease; }
+.miniatura:hover, .miniatura[aria-pressed="true"] { opacity: 1; }
+.miniatura[aria-pressed="true"]::after { content: ""; position: absolute; inset: 0; border: 4px solid var(--color-azul); }
+
+/* Painel de dados à esquerda, foto à direita, divididos por uma diagonal */
+.palco-painel { display: flex; flex-direction: column; justify-content: center; padding: 1.5rem clamp(1rem, 3.4vw, 3rem); }
+@media (min-width: 64rem) {
+  .palco-grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr); }
+  .palco-painel { order: -1; padding-right: 0; padding-left: max(clamp(1rem, 3.4vw, 3rem), calc((100vw - 1480px) / 2 + 3rem)); }
+  .palco-foto { clip-path: polygon(5.5rem 0, 100% 0, 100% 100%, 0 100%); }
+}
+
+/* Entrada do hero: única animação longa do site, acontece uma vez */
+@keyframes sobe { from { opacity: 0; transform: translateY(24px); filter: blur(6px); } }
+@keyframes aproxima { from { transform: scale(1.18); } }
+.hero video { animation: aproxima 2.4s var(--ease-saida) both; }
+.hero-item { animation: sobe 900ms var(--ease-saida) both; }
+.hero-item:nth-of-type(2) { animation-delay: 120ms; }
+.hero-item:nth-of-type(3) { animation-delay: 220ms; }
+ul.hero-item { animation-delay: 420ms; }
+@media (prefers-reduced-motion: reduce) { .hero video, .hero-item { animation: none; } }
+
+.zoom[open] { animation: abre 220ms var(--ease-saida); }
+@keyframes abre { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .zoom[open] { animation: none; } }
+.hero-foto { animation: aproxima 2.4s var(--ease-saida) both; }
+@media (prefers-reduced-motion: reduce) { .hero-foto { animation: none; } }
+
+/* Segunda foto do card: aparece por cima, só com mouse */
+.foto-cartao .segunda { opacity: 0; transition: opacity 300ms var(--ease-saida); }
+@media (hover: hover) and (pointer: fine) {
+  .cartao:hover .foto-cartao[data-pronta] .segunda { opacity: 1; }
+}
+
+.troca[open] { animation: troca-entra 260ms var(--ease-saida); }
+@keyframes troca-entra { from { opacity: 0; transform: translateY(24px); } }
+@media (min-width: 48rem) { @keyframes troca-entra { from { opacity: 0; transform: translateY(12px) scale(0.98); } } }
+@media (prefers-reduced-motion: reduce) { .troca[open] { animation: none; } }
+
+/* Sublinhado: linha fina em repouso; no hover, uma barra azul cresce da esquerda */
+.sublinha {
+  padding-bottom: 3px;
+  background:
+    linear-gradient(var(--color-azul), var(--color-azul)) 0 100% / 0% 2px no-repeat,
+    linear-gradient(color-mix(in srgb, currentColor 28%, transparent), color-mix(in srgb, currentColor 28%, transparent)) 0 100% / 100% 1px no-repeat;
+  transition: background-size 320ms var(--ease-saida), color 200ms ease;
+}
+.sublinha:hover, .sublinha:focus-visible { background-size: 100% 2px, 100% 1px; color: #fff; }
+footer :focus-visible { outline-color: var(--color-azul); }
+
+/* Mapa no tom escuro do rodapé; ganha cor ao passar o mouse */
+.mapa { filter: invert(0.9) hue-rotate(180deg) saturate(0.7) brightness(0.95); transition: filter 400ms ease; }
+.mapa:hover { filter: none; }
+@media (prefers-reduced-motion: reduce) { .sublinha, .mapa { transition: none; } }
+
+@media (hover: hover) and (pointer: fine) { .atalho:hover { transform: translateY(-3px); } }

@@ -1,0 +1,47 @@
+{
+ "fachada": {
+  "src": "/sobre/fachada.webp",
+  "w": 1920,
+  "h": 1080
+ },
+ "roda": {
+  "src": "/sobre/roda.webp",
+  "w": 1400,
+  "h": 1050
+ },
+ "boxster": {
+  "src": "/sobre/boxster.webp",
+  "w": 1400,
+  "h": 1049
+ },
+ "taycan": {
+  "src": "/sobre/taycan.webp",
+  "w": 1400,
+  "h": 1050
+ },
+ "m3": {
+  "src": "/sobre/m3.webp",
+  "w": 1400,
+  "h": 1050
+ },
+ "frente": {
+  "src": "/sobre/frente.webp",
+  "w": 1400,
+  "h": 1050
+ },
+ "grade": {
+  "src": "/sobre/grade.webp",
+  "w": 1400,
+  "h": 1050
+ },
+ "contato": {
+  "src": "/sobre/salao.webp",
+  "w": 2400,
+  "h": 1800
+ },
+ "dono": {
+  "src": "/sobre/dono.webp",
+  "w": 1240,
+  "h": 1269
+ }
+}

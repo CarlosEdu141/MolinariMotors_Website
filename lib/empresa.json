@@ -1,0 +1,50 @@
+{
+  "nome": "Molinari Motors",
+  "razaoExibida": "Molinari Motors Consultoria Automotiva",
+  "cnpj": "50.102.993/0001-80",
+  "fundador": "Pedro Molinari",
+  "endereco": "Lote 11 - Av. Aristóteles - Jardim Mariliza, Goiânia - GO, 74885-030",
+  "mapa": "https://maps.google.com/?q=Molinari+Motors+Consultoria+Automotiva",
+  "telefone": "+55 (62) 99321-4841",
+  "whatsapp": "https://wa.me/5562993214841",
+  "email": "molinarimotors@gmail.com",
+  "atendimento": "Segunda a sábado",
+  "redes": {
+    "instagram": "https://www.instagram.com/molinarimotors/",
+    "tiktok": "https://www.tiktok.com/@molinarimotors",
+    "youtube": "https://www.youtube.com/@MolinariMotors"
+  },
+  "seo": {
+    "titulo": "Molinari Motors | Carros de Luxo e Seminovos Premium em Goiânia",
+    "descricao": "Veículos premium em Goiânia: Porsche, BMW, Mercedes-Benz e outras marcas selecionadas. Veja o estoque completo e fale com nosso time pelo WhatsApp."
+  },
+  "sobre": [
+    "A Molinari Motors nasceu de um hobby e se transformou em uma experiência no mercado premium.",
+    "Fundada por Pedro Molinari, que possui uma trajetória de mais de uma década no cenário automotivo, iniciada como car spotter ao criar a página “Exclusivos Goiás”, em 2014, a Molinari Motors é a síntese do que um entusiasta do universo premium espera na aquisição de um veículo de luxo.",
+    "Com um estoque repleto de opções entre as marcas mais cobiçadas da indústria global, como Porsche, BMW e Mercedes-Benz, a empresa se destaca pela transparência, eficiência e atenção aos detalhes em todas as etapas de cada negociação.",
+    "Com sede em Goiânia e atuação em nível nacional, a Molinari Motors realiza a maior parte de suas vendas de forma on-line, para clientes de fora do estado de Goiás, consolidando-se como uma solução para quem busca segurança e curadoria na jornada de compra ou venda de um veículo premium."
+  ],
+  "videosYoutube": [
+    {
+      "id": "Ecs8alJTiD8",
+      "titulo": "REUNIMOS R$ 150 MILHÕES EM CARROS (O ENCONTRO QUE PAROU GOIÂNIA)"
+    },
+    {
+      "id": "fec7lEfWXec",
+      "titulo": "COMO É USAR UMA BMW M2 NO DIA A DIA? (OPINIÃO REAL)"
+    },
+    {
+      "id": "ksY7CD6i_fg",
+      "titulo": "VLOG: FUI PRA SP VISITAR LOJAS DE HYPERCARROS"
+    },
+    {
+      "id": "7qUUuSmV5cw",
+      "titulo": "COMPREI UMA 911 AOS 23 ANOS (BASTIDORES DESEMBARQUE)"
+    },
+    {
+      "id": "Bv_OiQ0swh4",
+      "titulo": "Como vendi 3 carros pra FORA do estado no meso dia? (BASTIDORES REAIS)"
+    }
+  ],
+  "mapaEmbed": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3820.792179183731!2d-49.20485190000001!3d-16.7372181!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x935ef16c221c2d2d%3A0x67040f8ab5cf3d5d!2sMolinari%20Motors%20Consultoria%20Automotiva!5e0!3m2!1spt-BR!2sbr!4v1774379911556!5m2!1spt-BR!2sbr"
+}
