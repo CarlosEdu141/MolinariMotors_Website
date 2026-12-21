@@ -82,7 +82,7 @@ export default async function Pagina({ params }: P) {
           <h2 className="titulo text-2xl md:text-3xl">Na mesma faixa</h2>
           <Link href="/estoque" className="botao botao-papel corte">Ver o estoque <Seta /></Link>
         </div>
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 lg:gap-5">{parecidos.map((x) => <li key={x.slug} className="grid"><Cartao v={x} /></li>)}</ul>
+        <ul className="trilho -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 lg:grid-cols-3 lg:gap-5">{parecidos.map((x) => <li key={x.slug} className="grid w-[82%] shrink-0 snap-start sm:w-auto"><Cartao v={x} /></li>)}</ul>
       </section>
       <div className="sticky bottom-0 z-30 flex items-center justify-between gap-3 border-t border-linha bg-papel px-4 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] lg:hidden">
         <p className="largo text-lg font-bold leading-tight">{reais(v.preco)}{v.fipe && <span className="block text-sm font-medium text-apoio">referência FIPE</span>}</p>

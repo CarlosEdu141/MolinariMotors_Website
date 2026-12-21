@@ -71,13 +71,13 @@ export default function Pagina() {
           <h2 id="loja" className="titulo text-[clamp(2rem,4vw,3.5rem)]">Por dentro da loja</h2>
           <p className="max-w-[44ch] text-lg text-apoio">{empresa.endereco}</p>
         </div>
-        <div className="mt-10 grid auto-rows-[260px] gap-3 sm:grid-cols-2 md:auto-rows-[minmax(220px,18vw)] md:grid-cols-4">
+        <div className="trilho -mx-4 mt-10 flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-4 px-4 sm:mx-0 sm:grid sm:auto-rows-[260px] sm:grid-cols-2 sm:overflow-visible sm:px-0 md:auto-rows-[minmax(220px,18vw)] md:grid-cols-4">
           {mosaico.map(([k, alt, c]) => (
-            <div key={k} className={`cartao corte-g relative overflow-hidden bg-linha ${c}`}>
+            <div key={k} className={`cartao corte-g relative h-72 w-[82%] shrink-0 snap-start overflow-hidden bg-linha sm:h-auto sm:w-auto ${c}`}>
               <Image src={f[k].src} alt={alt} fill sizes="(max-width:768px) 100vw, 50vw" className="object-cover" />
             </div>
           ))}
-          <VideoLoja className="sm:col-span-2 md:col-span-2" />
+          <VideoLoja className="h-72 w-[82%] shrink-0 snap-start sm:h-auto sm:w-auto sm:col-span-2 md:col-span-2" />
         </div>
       </section>
 

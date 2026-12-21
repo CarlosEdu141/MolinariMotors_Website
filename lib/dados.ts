@@ -20,6 +20,10 @@ export const marcas = Object.entries(
 ).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 
 export const cores = [...new Set(veiculos.map((v) => v.corFamilia))];
+/** Nome da pintura para agrupar carros da mesma cor (sem o detalhe entre parênteses; grafias iguais unificadas). */
+export const pintura = (v: Veiculo) => v.cor.replace(/ \(.*/, "").replace(/Crystal/i, "Cristal");
+/** Tom que representa cada família de cor (filtros e faixas de pintura). */
+export const corFamilia: Record<string, string> = { Azul: "#1f7fe0", Branco: "#f4f5f3", Cinza: "#7a7f83", Prata: "#c3c9cc", Preto: "#14171a", Verde: "#5f8a8c", Vermelho: "#d8121f" };
 
 export const whats = (texto: string) => `${empresa.whatsapp}?text=${encodeURIComponent(texto)}`;
 export const textoCarro = (v: Veiculo) =>

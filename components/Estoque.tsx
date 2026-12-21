@@ -2,7 +2,7 @@
 import { base } from "@/lib/base";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
-import { empresa, nome, reais, type Veiculo } from "@/lib/dados";
+import { corFamilia as HEX, empresa, nome, pintura, reais, type Veiculo } from "@/lib/dados";
 import { useFavoritos } from "@/lib/favoritos";
 import Cartao from "./Cartao";
 import Marca from "./Marca";
@@ -10,9 +10,8 @@ import { Coracao, Filtro, Zap } from "./icones";
 
 const PRECOS = [200000, 250000, 350000, 500000, 750000];
 const KMS = [10000, 25000, 50000];
-const HEX: Record<string, string> = { Azul: "#1f7fe0", Branco: "#f4f5f3", Cinza: "#7a7f83", Prata: "#c3c9cc", Preto: "#14171a", Verde: "#5f8a8c", Vermelho: "#d8121f" };
 const limpa = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-const FILTROS = ["marca", "cor", "preco", "km", "eletrificado"];
+const FILTROS = ["marca", "cor", "pintura", "preco", "km", "eletrificado"];
 
 /** Os filtros ficam no endereço, para o link filtrado poder ser compartilhado. */
 export default function Estoque({ veiculos, marcas, cores }: { veiculos: Veiculo[]; marcas: [string, number][]; cores: string[] }) {
@@ -32,6 +31,7 @@ export default function Estoque({ veiculos, marcas, cores }: { veiculos: Veiculo
   const termos = limpa(busca).split(/\s+/).filter(Boolean);
   const lista = veiculos.filter((v) =>
     (!soFavoritos || favoritos.includes(v.slug)) &&
+    (!g("pintura") || pintura(v) === g("pintura")) &&
     (!g("marca") || v.marca === g("marca")) && (!g("cor") || v.corFamilia === g("cor")) &&
     (!g("preco") || v.preco <= +g("preco")) && (!g("km") || (v.km !== null && v.km <= +g("km"))) &&
     (!g("eletrificado") || v.eletrificado) &&
@@ -103,6 +103,7 @@ export default function Estoque({ veiculos, marcas, cores }: { veiculos: Veiculo
       <div className="pagina py-8 md:py-10">
         <div className="mb-5 flex min-h-11 flex-wrap items-center justify-between gap-x-4 gap-y-2">
           <p className="largo text-lg font-semibold md:sr-only">{contagem}</p>
+          {g("pintura") && <button onClick={() => muda("pintura", "")} aria-label={`Remover filtro de pintura ${g("pintura")}`} className="largo inline-flex min-h-11 -skew-x-12 items-center gap-2 bg-tinta px-4 font-semibold text-white"><span className="skew-x-12">Pintura: {g("pintura")} ✕</span></button>}
           {soFavoritos && salvos.length > 0 && <button onClick={enviar} className="botao botao-azul corte"><Zap /> Enviar meus favoritos pelo WhatsApp</button>}
           {(ativos > 0 || busca || soFavoritos) && <button onClick={limpar} className="ml-auto min-h-11 font-semibold text-azul-fundo underline underline-offset-4">Limpar filtros</button>}
         </div>

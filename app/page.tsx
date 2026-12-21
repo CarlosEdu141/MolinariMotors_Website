@@ -5,7 +5,7 @@ import Selecao from "@/components/Selecao";
 import Videos from "@/components/Videos";
 import VideoLoja from "@/components/VideoLoja";
 import { Seta, Zap } from "@/components/icones";
-import { capa, empresa, marcas, veiculos, whats, type Veiculo } from "@/lib/dados";
+import { capa, empresa, pintura, marcas, veiculos, whats, type Veiculo } from "@/lib/dados";
 
 const conta = (f: (v: Veiculo) => boolean) => veiculos.filter(f).length;
 const carros = (n: number) => `${n} ${n === 1 ? "carro" : "carros"}`;
@@ -21,7 +21,9 @@ const blocos = [
   bloco("Híbridos e elétricos", "/estoque?eletrificado=1", (v) => v.eletrificado, "porsche-taycan-turbo-s-2021"),
   bloco("Picapes RAM", "/estoque?marca=RAM", (v) => v.marca === "RAM", "ram-3500-longhorn-2024"),
 ].filter((b) => b.n > 0);
-const porCor = [...veiculos].sort((a, b) => a.corFamilia.localeCompare(b.corFamilia) || a.corHex.localeCompare(b.corHex));
+// Uma faixa por pintura (mesmo nome = mesma faixa), em ordem de família e tom.
+const ordem = [...veiculos].sort((a, b) => a.corFamilia.localeCompare(b.corFamilia) || a.corHex.localeCompare(b.corHex));
+const porCor = Object.entries(Object.groupBy(ordem, pintura)).map(([cor, lista]) => ({ cor, n: lista!.length, hex: lista![0].corHex, slug: lista![0].slug }));
 
 export default function Home() {
   return (
@@ -49,13 +51,13 @@ export default function Home() {
       <section className="overflow-hidden pt-20 md:pt-28" aria-labelledby="pintura">
         <div className="pagina">
           <h2 id="pintura" className="titulo text-[clamp(1.75rem,3.2vw,2.75rem)]">Escolha pela pintura</h2>
-          <p className="mt-3 max-w-[60ch] text-lg text-apoio">Cada faixa é um carro do estoque, na cor dele. Clique para abrir.</p>
+          <p className="mt-3 max-w-[60ch] text-lg text-apoio">Cada faixa é uma pintura do estoque. Clique para ver os carros dessa cor.</p>
         </div>
         <ul className="trilho mt-8 flex h-64 overflow-x-auto px-9 md:h-80">
-          {porCor.map((v) => (
-            <li key={v.slug} className="min-w-11 flex-1 xl:min-w-0">
-              <Link href={`/carro/${v.slug}`} aria-label={`${v.marca} ${v.modelo} ${v.ano}, ${v.cor}`} className="foco-dentro group relative block h-full -skew-x-12 overflow-hidden border-r border-tinta/20 transition-transform duration-200 ease-saida hover:-translate-y-2" style={{ background: v.corHex }}>
-                <span className="absolute bottom-3 left-1/2 block max-h-[90%] -translate-x-1/2 rotate-180 overflow-hidden whitespace-nowrap bg-papel px-1 py-2 text-sm font-semibold [writing-mode:vertical-rl] group-hover:bg-azul">{v.cor.replace(/ \(.*/, "")}</span>
+          {porCor.map(({ cor, n, hex, slug }) => (
+            <li key={cor} className="min-w-12 flex-1 xl:min-w-0">
+              <Link href={n > 1 ? `/estoque?pintura=${encodeURIComponent(cor)}` : `/carro/${slug}`} aria-label={n > 1 ? `${cor}: ver os ${n} carros dessa cor` : `${cor}: ver o carro`} className="foco-dentro group relative block h-full -skew-x-12 overflow-hidden border-r border-tinta/20 transition-transform duration-200 ease-saida hover:-translate-y-2" style={{ background: hex }}>
+                <span className="largo absolute bottom-3 left-1/2 flex -translate-x-1/2 rotate-180 items-center gap-2 whitespace-nowrap bg-papel max-h-[90%] overflow-hidden px-1 py-2 text-sm font-bold [writing-mode:vertical-rl] transition-colors duration-150 group-hover:bg-azul">{cor}</span>
               </Link>
             </li>
           ))}

@@ -2,7 +2,7 @@
 import { caminho } from "@/lib/base";
 import Link from "next/link";
 import { useEffect, useRef } from "react";
-import Marca from "./Marca";
+import FaixaMarcas from "./FaixaMarcas";
 import { Seta, Zap } from "./icones";
 
 type Props = { total: number; marcas: [string, number][]; zap: string };
@@ -29,16 +29,7 @@ export default function Hero({ total, marcas, zap }: Props) {
       </div>
       <div className="relative border-t border-white/15 bg-tinta/70 backdrop-blur-md">
         <div className="pagina pt-2 pb-2 md:pt-3 md:pb-3">
-          <ul className="trilho hero-item flex items-center justify-center-safe overflow-x-auto" aria-label="Marcas no estoque">
-            {marcas.map(([m, n]) => (
-              <li key={m} className="shrink-0">
-                <Link href={`/estoque?marca=${encodeURIComponent(m)}`} aria-label={`${m}: ${n} ${n === 1 ? "carro" : "carros"}`} title={m}
-                  className="foco-dentro flex h-18 items-center px-4 text-white/70 transition-colors duration-200 hover:text-white md:px-5 focus-visible:outline-azul">
-                  <Marca marca={m} altura={m === "Land Rover" ? 26 : 30} />
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <FaixaMarcas marcas={marcas} />
         </div>
       </div>
     </section>
